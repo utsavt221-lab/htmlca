@@ -1,0 +1,278 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f8;
+    color: #2d3748;
+    font-family: Georgia;
+    line-height: 1.7;
+}
+
+/* ---------- links (same 4 states as class notes) ---------- */
+a:link {
+    background-color: #e8eef6;
+    color: #1f4e79;
+}
+a:hover {
+    background-color: #d3e0ee;
+}
+a:visited {
+    background-color: #eceef2;
+    color: #4a5568;
+}
+a:active {
+    background-color: #bccfe4;
+}
+
+/* ---------- highlight, tables, borders ---------- */
+mark {
+    background-color: #e8eef6;
+    color: #1f2a44;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+table {
+    border-collapse: collapse;
+}
+table, th, td {
+    border: 1px solid #cbd2dc;
+}
+th, td {
+    padding: 8px;
+}
+
+/* ---------- sticky top bar ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    background-color: #1f2a44;
+    color: #ffffff;
+    padding: 10px 30px;
+    text-align: center;
+}
+.topbar h1 {
+    font-style: italic;
+}
+.menu a {
+    margin: 4px;
+    font-size: 15px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* ---------- main layout ---------- */
+.page {
+    margin: 30px;
+}
+.box {
+    background-color: #ffffff;
+    border: 1px solid #d9dee7;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(31, 42, 68, 0.08);
+    padding: 20px;
+    margin: 30px 0px;
+}
+.box h2 {
+    color: #1f2a44;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ---------- grid (cards) ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    background-color: #eef1f5;
+}
+.card {
+    background-color: #2f3e5c;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    margin: 10px;
+}
+
+/* ---------- skills (flex) ---------- */
+.skills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.skill {
+    background-color: #4a6285;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+/* ---------- tables ---------- */
+table {
+    width: 100%;
+}
+th {
+    background-color: #34495e;
+    color: white;
+}
+td {
+    text-align: center;
+}
+
+/* ---------- forms ---------- */
+form {
+    background-color: #f7f8fa;
+    padding: 20px;
+}
+input, select {
+    font-size: medium;
+    padding: 6px;
+    margin: 4px;
+}
+button {
+    background-color: #2f5d8a;
+    color: white;
+    padding: 10px 20px;
+    font-size: medium;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ---------- text styles ---------- */
+.big {
+    font-size: 40px;
+    text-align: center;
+    font-style: italic;
+    font-weight: 300;
+}
+.note {
+    color: #4a5568;
+    font-size: 20px;
+    text-align: center;
+}
+pre {
+    background-color: #263044;
+    color: #e2e8f0;
+    padding: 15px;
+}
+code {
+    color: #8b3a4a;
+}
+
+/* ---------- position: relative + absolute ---------- */
+.parent {
+    position: relative;
+    background-color: #e3e8ef;
+    padding: 30px;
+}
+.child {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background-color: #2f5d8a;
+    padding: 8px;
+    color: #ffffff;
+}
+
+/* ---------- position: fixed ---------- */
+.fixed-box {
+    position: fixed;
+    bottom: 30px;
+    right: 22px;
+    background-color: #1f2a44;
+    color: #ffffff;
+    padding: 20px;
+}
+
+/* ---------- animation 1: sliding banner ---------- */
+.slider-container {
+    width: 500px;
+    height: 120px;
+    overflow: hidden;
+    border: 8px solid white;
+    box-shadow: 0px 2px 8px rgba(31, 42, 68, 0.15);
+    border-radius: 10px;
+    margin: auto;
+}
+.slider-wrapper {
+    display: flex;
+    width: 300%;
+    animation: colorSlide 9s infinite;
+}
+.slide {
+    width: 500px;
+    height: 120px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.slide h3 {
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.color-1 {
+    background-color: #3b5b7e;
+}
+.color-2 {
+    background-color: #4f7a74;
+}
+.color-3 {
+    background-color: #8a6f52;
+}
+@keyframes colorSlide {
+    0%, 25% {
+        transform: translateX(0);
+    }
+    33%, 58% {
+        transform: translateX(-500px);
+    }
+    66%, 91% {
+        transform: translateX(-1000px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ---------- animation 2: availability dot ---------- */
+.dot {
+    animation: blink 1.5s infinite;
+}
+@keyframes blink {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(8px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Keep the request form visible when a Join link jumps to it. */
+#requestForm {
+    scroll-margin-top: 12rem;
+}
+
+form output:not(:empty) {
+    display: block;
+    margin-top: 8px;
+    color: #1f4e79;
+}
+#myProfile p:empty {
+    display: none;
+}
+#myProfile, #projectRows td, #reportRows td, #sentRequests, form output {
+    overflow-wrap: anywhere;
+}
+#messageLog {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

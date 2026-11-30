@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamUp Studio</title>
+    <link rel="stylesheet" href="teamup1.2(1).css">
+    <script src="teamup.js" defer></script>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+    <h1><i><mark>TeamUp Studio</mark></i>
+        <abbr title="Creator Collaboration Marketplace">(CCM)</abbr></h1>
+    <div class="menu">
+        <a href="#profiles">Profiles</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#requests">Requests</a>
+        <a href="#matching">Matching</a>
+        <a href="#availability">Availability</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#messages">Messages</a>
+        <a href="#report">Report</a>
+        <a href="#moderation">Moderation</a>
+    </div>
+</header>
+
+<div class="page">
+
+<!-- ============ HOME ============ -->
+<div class="box" id="home">
+    <h2>Build your dream creator team</h2>
+
+    <p class="big">Alone you create. Together you <u>create more</u>.</p>
+    <p class="note">
+        <q>Find <strong>editors, designers, coders and musicians</strong> in one place.</q>
+    </p>
+
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <div class="slide color-1">
+                <h3>Editor needed for a short film</h3>
+            </div>
+            <div class="slide color-2">
+                <h3>Vocalist wanted for an album</h3>
+            </div>
+            <div class="slide color-3">
+                <h3>Coder wanted for a website</h3>
+            </div>
+        </div>
+    </div>
+
+    <blockquote cite="https://www.example.com">
+        <p>Teamwork makes the dream work.</p>
+    </blockquote>
+    <cite>Famous saying</cite>
+
+    <p>
+        <dfn>CCM-</dfn>stands for Creator Collaboration Marketplace.<br>
+        Pro plan: <del>₹499</del> <ins>₹299</ins> per month<br>
+        Team power: coffee ☕
+    </p>
+    <p id="demoNote">This class demo keeps your entries in this browser tab.</p>
+
+</div>
+
+<!-- 1. CREATOR PROFILES  -->
+<div class="box" id="profiles">
+    <h2>👤 Creator Profiles</h2>
+
+    <div class="cards">
+        <div class="card">
+            <svg width="100" height="80" viewBox="0 0 200 100">
+                <rect x="10" y="10" width="80" height="60" fill="#FF0000"/>
+                <circle cx="140" cy="40" r="23" fill="yellow"/>
+            </svg>
+            <h3>Ayush Tiwari</h3>
+            <p><b>Web Developer</b><br>Phagwara</p>
+            <p><span class="dot">🟢</span> <em>Available</em></p>
+            <a href="#portfolio">View work</a>
+        </div>
+
+        <div class="card">
+            <svg width="100" height="80" viewBox="0 0 200 100">
+                <rect x="10" y="10" width="80" height="60" fill="#00AA88"/>
+                <circle cx="140" cy="40" r="23" fill="orange"/>
+            </svg>
+            <h3>Anoop</h3>
+            <p><b>UI Designer</b><br>Delhi</p>
+            <p><span class="dot">🟢</span> <em>Available</em></p>
+            <a href="#portfolio">View work</a>
+        </div>
+
+        <div class="card">
+            <svg width="100" height="80" viewBox="0 0 200 100">
+                <rect x="10" y="10" width="80" height="60" fill="#8844FF"/>
+                <circle cx="140" cy="40" r="23" fill="pink"/>
+            </svg>
+            <h3>harshit</h3>
+            <p><b>Video Editor</b><br>Mumbai</p>
+            <p><s>Busy</s> <em>Free from December</em></p>
+            <a href="#portfolio">View work</a>
+        </div>
+        <div class="card" id="myProfile" hidden>
+            <h3 id="myName"></h3>
+            <p id="myRoleCity"></p>
+            <p id="myLooking"></p>
+            <p id="myAvailability"></p>
+        </div>
+    </div>
+
+    <h3>Create your profile</h3>
+    <form id="profileForm">
+        <label for="pname">Full Name:</label>
+        <input type="text" id="pname" name="pname" placeholder="enter your name" required>
+        <br><br>
+
+        <label for="pemail">Email:</label>
+        <input type="email" id="pemail" name="pemail" placeholder="enter your email id" required>
+        <br><br>
+
+        <label for="pphone">Phone Number:</label>
+        <select id="countryCode" name="countryCode" aria-label="Country calling code">
+            <option value="+1" data-flag="🇺🇸">+1</option>
+            <option value="+91" data-flag="🇮🇳" selected>+91</option>
+        </select>
+        <input type="tel" id="pphone" name="pphone" autocomplete="tel-national" placeholder="enter your phone number" required>
+        <br><br>
+
+        <label for="prole">Your Role:</label>
+        <select id="prole" name="prole">
+            <option value="dev">Developer</option>
+            <option value="design">Designer</option>
+            <option value="video">Video Editor</option>
+            <option value="music">Musician</option>
+        </select>
+        <br><br>
+
+        <label for="pcity">City:</label>
+        <input type="text" id="pcity" name="pcity">
+        <br><br>
+
+        Looking for:
+        <input type="radio" id="look1" name="looking" value="team">
+        <label for="look1">A team</label>
+
+        <input type="radio" id="look2" name="looking" value="members">
+        <label for="look2">Members</label>
+
+        <input type="radio" id="look3" name="looking" value="both">
+        <label for="look3">Both</label>
+        <br><br>
+
+        <button type="submit">Save Profile</button>
+        <output id="profileFeedback" aria-live="polite"></output>
+    </form>
+</div>
+
+<!-- 2. SKILLS -->
+<div class="box" id="skills">
+    <h2>🛠️ Skills</h2>
+
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Video Editing</div>
+        <div class="skill">Music</div>
+    </div>
+
+    <h3>Skill groups</h3>
+    <ul>
+        <li>Tech</li>
+        <ul>
+            <li>Frontend</li>
+            <li>Backend</li>
+        </ul>
+        <li>Creative</li>
+        <ul>
+            <li>Design</li>
+            <li>Audio and Video</li>
+        </ul>
+    </ul>
+
+    <h3>Skill level</h3>
+    <ol type="A">
+        <li>Beginner</li>
+        <li>Intermediate</li>
+        <li>Expert</li>
+    </ol>
+</div>
+
+<!-- 3. PROJECT POSTS -->
+<div class="box" id="projects">
+    <h2>📌 Project Posts</h2>
+
+    <table border="1">
+        <caption>Open projects</caption>
+        <thead>
+            <tr>
+                <th>Project</th>
+                <th>Needs</th>
+                <th>Budget</th>
+                <th>Apply</th>
+            </tr>
+        </thead>
+        <tbody id="projectRows">
+            <tr>
+                <td>Short Film: Midnight Train</td>
+                <td>Editor, Sound Designer</td>
+                <td><del>₹20,000</del> <ins>₹15,000</ins></td>
+                <td><a href="#requestForm" data-project="film">Join</a></td>
+            </tr>
+            <tr>
+                <td>Portfolio Website Kit</td>
+                <td>Coder, Designer</td>
+                <td>Revenue share</td>
+                <td><a href="#requestForm" data-project="portfolio">Join</a></td>
+            </tr>
+            <tr>
+                <td>Indie Music Album</td>
+                <td>Vocalist, Mixer</td>
+                <td>₹10,000</td>
+                <td><a href="#requestForm" data-project="album">Join</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Post a new project</h3>
+    <form id="projectForm">
+        <label for="ptitle">Project Title:</label>
+        <input type="text" id="ptitle" name="ptitle" required>
+        <br><br>
+
+        <label for="pneed">Skills Needed:</label>
+        <input type="text" id="pneed" name="pneed" placeholder="e.g. HTML, Figma">
+        <br><br>
+
+        <label for="pdesc">Short Description:</label>
+        <input type="text" id="pdesc" name="pdesc">
+        <br><br>
+
+        <label for="pbudget">Budget (₹):</label>
+        <input type="number" id="pbudget" name="pbudget" min="0" step="0.01">
+        <br><br>
+
+        <button type="submit">Publish Project</button>
+        <output id="projectFeedback" aria-live="polite"></output>
+    </form>
+</div>
+
+<!-- 4. COLLABORATION REQUESTS -->
+<div class="box" id="requests">
+    <h2>📩 Collaboration Requests</h2>
+
+    <div class="parent">
+        Inbox
+        <div class="child" id="inboxCount" role="status">2 new</div>
+    </div>
+
+    <table border="1">
+        <caption>Requests received</caption>
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>Project</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="inboxRows">
+            <tr id="requestRiya">
+                <td>Riya Sharma</td>
+                <td>Portfolio Website Kit</td>
+                <td>Designer</td>
+                <td>
+                    <button type="button" data-result="Accepted">Accept</button>
+                    <button type="button" data-result="Declined">Decline</button>
+                </td>
+            </tr>
+            <tr id="requestKaran">
+                <td>Karan Verma</td>
+                <td>Midnight Train</td>
+                <td>Editor</td>
+                <td>
+                    <button type="button" data-result="Accepted">Accept</button>
+                    <button type="button" data-result="Declined">Decline</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Send a request</h3>
+    <form id="requestForm" tabindex="-1">
+        <label for="rproject">Project:</label>
+        <select id="rproject" name="rproject">
+            <option value="film">Midnight Train</option>
+            <option value="portfolio">Portfolio Website Kit</option>
+            <option value="album">Indie Music Album</option>
+        </select>
+        <br><br>
+
+        <label for="rmsg">Why should they pick you?(Your Role)</label>
+        <input type="text" id="rmsg" name="rmsg" required>
+        <br><br>
+
+        <button type="submit">Send Request</button>
+    </form>
+    <div id="outbox" hidden>
+        <h3>Sent requests</h3>
+        <ul id="sentRequests" aria-live="polite"></ul>
+    </div>
+</div>
+
+<!-- 5. MATCHING -->
+<div class="box" id="matching">
+    <h2>🎯 Matching</h2>
+
+    <form>
+        <label for="matchSkill">Skill needed:</label>
+        <select id="matchSkill">
+            <option value="Ayush Tiwari (92% match)">HTML / Web</option>
+            <option value="Anoop (89% match)">Figma / Design</option>
+            <option value="Harshit (85% match)">Video Editing</option>
+             <option value="Mira (70% match)">All of these</option>
+        </select>
+    </form>
+
+    <p class="note" id="matchResult" aria-live="polite"><mark>Best match: Ayush Tiwari (92% match)</mark></p>
+
+    <table border="1">
+        <caption>Top matches</caption>
+        <thead>
+            <tr>
+                <th>Creator</th>
+                <th colspan="2">Skills</th>
+                <th>Match</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Ayush Tiwari</td><td>HTML</td><td>CSS</td><td>92%</td></tr>
+            <tr><td>Anoop</td><td>Figma</td><td>UI</td><td>89%</td></tr>
+            <tr><td>Harshit</td><td>Premiere</td><td>After Effects</td><td>85%</td></tr>
+            <tr><td>Mira</td><td>All of these</td><td>All of these</td><td>70%</td></tr>
+
+
+        </tbody>
+    </table>
+
+</div>
+
+<!-- 6. AVAILABILITY -->
+<div class="box" id="availability">
+    <h2>📅 Availability</h2>
+
+    <table border="1">
+        <caption>Weekly availability</caption>
+        <thead>
+            <tr>
+                <th>Creator</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Ayush</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td></tr>
+            <tr><td>Anoop</td><td colspan="2">✅ (Mon-Tue)</td><td>✅</td><td>❌</td><td>❌</td></tr>
+            <tr><td>Harshit</td><td rowspan="2">❌ Travelling</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+            <tr><td>Mira</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        </tbody>
+    </table>
+
+    <form id="availabilityForm">
+        <label for="avail">My status:</label>
+        <select id="avail" name="avail">
+            <option>Available now</option>
+            <option>Available weekends</option>
+            <option>Not available</option>
+        </select>
+        <br><br>
+
+        <label for="hours">Hours per week:</label>
+        <input type="number" id="hours" name="hours" value="10" min="0" max="168" step="any" required>
+        <br><br>
+
+        <button type="submit">Update</button>
+        <output id="availabilitySummary" aria-live="polite"></output>
+    </form>
+</div>
+
+<!-- 7. PORTFOLIO LINKS  -->
+<div class="box" id="portfolio">
+    <h2>🖼️ Portfolio Links</h2>
+
+    <dl>
+        <dt>Ayush Tiwari</dt>
+        <dd>
+            <a href="Portfolio/ portfolio_me.html" target="_blank" rel="noopener">My Portfolio</a> |
+            <a href="https://test-pi-nine-73.vercel.app" target="_blank" rel="noopener">My first website</a> |
+            <a href="https://www.instagram.com/ufxayush_/" target="_blank" rel="noopener">Instagram</a>
+        </dd>
+
+        <dt>Anoop</dt>
+        <dd><a href="https://www.behance.net" target="_blank" rel="noopener">Behance</a></dd>
+
+        <dt>Harshit</dt>
+        <dd><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube reel</a></dd>
+    </dl>
+
+</div>
+
+<!-- 8. MESSAGING  -->
+<div class="box" id="messages">
+    <h2>💬 Messaging</h2>
+
+    <pre id="messageLog" role="log" aria-label="Demo conversation">Ayush : Hey Anoop, want to team up?
+Anoop  : Sure! Send me the details.
+Ayush : Sent on the project post 🚀</pre>
+
+    <form id="messageForm">
+        <label for="to">To:</label>
+        <select id="to" name="to">
+            <option>Anoop</option>
+            <option>Harshit</option>
+            <option>Mira</option>
+        </select>
+        <br><br>
+
+        <label for="msg">Message:</label>
+        <input type="text" id="msg" name="msg" placeholder="type your message" required>
+        <br><br>
+
+        <button type="submit">Send</button>
+    </form>
+
+    <address>
+        <h4>Need help?<br>
+            👉 <a href="mailto:at5026921@gmail.com">mail me</a>
+        </h4>
+    </address>
+</div>
+
+<!--  9. REPORTING -->
+<div class="box" id="report">
+    <h2>🚩 Reporting</h2>
+
+    <p>Practice reports appear in this tab’s moderation queue.</p>
+
+    <form id="reportForm">
+        <label for="rtype">Reason:</label>
+        <select id="rtype" name="rtype">
+            <option>Spam</option>
+            <option>Harassment</option>
+            <option>Fake profile</option>
+            <option>Copied portfolio</option>
+        </select>
+        <br><br>
+
+        <label for="rlink">Profile or post link:</label>
+        <input type="text" id="rlink" name="rlink" placeholder="paste the link" required>
+        <br><br>
+
+        <label for="rdetail">Details:</label>
+        <input type="text" id="rdetail" name="rdetail">
+        <br><br>
+
+        <button type="submit">Submit Report</button>
+        <output id="reportFeedback" aria-live="polite"></output>
+    </form>
+</div>
+
+<!-- 10. MODERATION -->
+<div class="box" id="moderation">
+    <h2> Moderation</h2>
+
+    <dl>
+        <dt>Rule 1</dt>
+        <dd>Be respectful to every creator.</dd>
+        <dt>Rule 2</dt>
+        <dd>Only post work you own.</dd>
+        <dt>Rule 3</dt>
+        <dd>No spam and no fake projects.</dd>
+    </dl>
+
+    <table border="1">
+        <caption>Moderator queue</caption>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Reported item</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="reportRows">
+            <tr id="report101">
+                <td>101</td>
+                <td>Post: Earn money fast</td>
+                <td>Spam</td>
+                <td>Open</td>
+                <td>
+                    <button type="button" data-result="Removed">Remove</button>
+                    <button type="button" data-result="Dismissed">Dismiss</button>
+                </td>
+            </tr>
+            <tr id="report102">
+                <td>102</td>
+                <td>User: fake_designer</td>
+                <td>Fake profile</td>
+                <td>In review</td>
+                <td>
+                    <button type="button" data-result="Banned">Ban</button>
+                    <button type="button" data-result="Dismissed">Dismiss</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Code of conduct tag: <code>&lt;respect&gt;</code> is always required. </p>
+</div>
+
+<!-- END  -->
+<h5 class="card">THE END</h5>
+<h2>Thank you for visiting TeamUp Studio</h2>
+
+<button type="button" id="creditsButton" aria-controls="credits" aria-expanded="false">
+    <b><i><span style="color:rgb(244, 0, 0);">CLICK ME</span></i></b>
+</button>
+<span id="credits" hidden>by - Utsav</span>
+<hr><hr>
+
+</div>
+
+<div class="fixed-box"><a href="#home">Go to top</a></div>
+
+</body>
+</html>
